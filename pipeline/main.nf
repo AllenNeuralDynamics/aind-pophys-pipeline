@@ -807,12 +807,11 @@ process movie_qc {
 }
 
 // decrosstalk_split_json: aind-ophys-decrosstalk-split-session-json-library
+// Not published: its pair*.txt files only route each pair to decrosstalk_roi_images.
 process decrosstalk_split_json {
     tag 'decrosstalk_split_json'
     def container_name = params.stage_images['DECROSSTALK_SPLIT']
     container container_name
-
-    publishDir "$RESULTS_PATH", mode: 'copy', saveAs: publishRelative
 
     input:
     path motion_results, stageAs: 'capsule/data/*'
