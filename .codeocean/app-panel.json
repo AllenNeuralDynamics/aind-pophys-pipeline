@@ -407,7 +407,7 @@
 			"description": "Indicate if this is a single or multiplane data asset",
 			"type": "list",
 			"value_type": "string",
-			"default_value": "single",
+			"default_value": "multiplane",
 			"required": true,
 			"extra_data": [
 				"single",
@@ -429,7 +429,7 @@
 			"description": "Explicit raw input root (S3 URL or absolute mounted directory); takes precedence over attached ophys_mount. Must be nonempty.",
 			"type": "text",
 			"value_type": "string",
-			"default_value": "s3://aind-open-data/multiplane-ophys_839909_2026-02-26_15-11-01",
+			"default_value": "s3://aind-open-data/883129_2026-12-11_12-31-04",
 			"required": true
 		},
 		{
