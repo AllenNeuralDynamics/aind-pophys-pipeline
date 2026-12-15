@@ -44,6 +44,7 @@ PROCESSES = {  # process: (stage, library module it runs)
     "pipeline_processing_metadata_aggregator": (
         "AGGREGATOR", "aind_metadata_manager.metadata_manager"),
 }
+UNPUBLISHED = {"decrosstalk_split_json"}  # routes work to later steps only
 TEMP_DIR_FLAGS = {  # processes that also receive the task temp directory
     "converter": "--temp_dir",
     "motion_correction": "--tmp_dir",
@@ -545,6 +546,9 @@ class PipelineContractTests(MainTestCase):
         for process in PROCESSES:
             with self.subTest(process=process):
                 block = process_block(self.main, process)
+                if process in UNPUBLISHED:
+                    self.assertNotIn("publishDir", block)
+                    continue
                 self.assertIn("mode: 'copy'", block)
                 self.assertIn("saveAs: publishRelative", block)
 
