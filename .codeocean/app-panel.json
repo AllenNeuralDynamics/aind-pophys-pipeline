@@ -325,6 +325,15 @@
 			"default_value": "pophys"
 		},
 		{
+			"id": "Hl94at0jmCq597GU",
+			"category": "PeTDLWkOAq4846Yc",
+			"name": "process_name",
+			"param_name": "process_name",
+			"type": "text",
+			"value_type": "string",
+			"default_value": "ophys-processed"
+		},
+		{
 			"id": "MWbuO7hhGGgG7sZD",
 			"category": "PeTDLWkOAq4846Yc",
 			"name": "aggregate_quality_control",
