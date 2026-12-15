@@ -375,14 +375,24 @@ publishRelativeSkipRunLevel = { String filename ->
 }
 
 workflow {
-    if (!params.ophys_mount_url ||
-            !(params.ophys_mount_url.toString() ==~ /^(s3:\/\/[^\/\s]+\/\S+|\/\S+)$/)) {
+    // Model files: DATA_PATH when set (SLURM and local runs), else data/ at the
+    // repository root, which is where Code Ocean attaches the model assets. The
+    // backend configs bind the same folder into every task at /tmp/data.
+    def data_root = System.getenv('DATA_PATH') ?: "${projectDir}/../data"
+    def base_path = "${data_root}/"
+
+    // The session is ophys_mount_url (an S3 URL or a local absolute directory)
+    // when set, else the ophys_mount folder in the data folder, where Code Ocean
+    // attaches the session data asset. The converter reads either.
+    def source = params.ophys_mount_url ? params.ophys_mount_url.toString() : "${base_path}ophys_mount"
+    if (!(source ==~ /^(s3:\/\/[^\/\s]+\/\S+|\/\S+)$/)) {
         throw new IllegalArgumentException('Set the session with --ophys_mount_url: an S3 URL or an absolute directory')
     }
-
-    // The session comes from an S3 URL or a local absolute directory; the
-    // converter reads either.
-    def source = params.ophys_mount_url.toString()
+    if (!params.ophys_mount_url && !file(source).isDirectory()) {
+        throw new IllegalArgumentException(
+            "Set the session with --ophys_mount_url, attach it as the ophys_mount data asset (Code Ocean) " +
+            "or place it in DATA_PATH/ophys_mount (SLURM, local); ${source} is not a directory")
+    }
     def use_s3_source = source.startsWith('s3://')
     
     // Declare all variables outside conditional blocks
@@ -398,14 +408,11 @@ workflow {
         println "PARAM: ${key} = ${params[key]}"
     }
     println "--- End Parameters ---\n"
+    println "Session: ${source}"
     
-    // Model files: DATA_PATH when set (SLURM and local runs), else data/ at the
-    // repository root, which is where Code Ocean attaches the model assets. The
-    // backend configs bind the same folder into every task at /tmp/data.
-    def data_root = System.getenv('DATA_PATH') ?: "${projectDir}/../data"
-    def base_path = "${data_root}/"
     // Data source setup. The session is one input wherever a step needs its raw files, so
-    // Nextflow copies an S3 session once per run.
+    // Nextflow stages it once per run: it downloads an S3 session, links a local directory on
+    // SLURM and local runs, and uploads an attached session to the S3 work directory on AWS Batch.
     if (use_s3_source) {
         ophys_data = Channel.fromPath(source, type: 'any')
         ophys_mount_jsons = Channel.fromPath("${source}/*.json", type: 'any')
@@ -419,15 +426,8 @@ workflow {
     def cellpose_data = Channel.fromPath("${base_path}cellpose_models/*", type: 'any', checkIfExists: false)
     def roinet_data = Channel.fromPath("${base_path}roinet/*", type: 'any', checkIfExists: false)
     
-    // Set ophys_mount_sync_file - look for .h5 files in behavior subdirectory when using ophys_mount_url
-    def ophys_mount_sync_file = params.ophys_mount_url ? 
-        Channel.fromPath("${params.ophys_mount_url}/behavior/*.h5", type: 'any', checkIfExists: false) :
-        Channel.empty()
-    
-    // Debug: Check for all files in the behavior directory (only when using ophys_mount_url)
-    def all_behavior_files = params.ophys_mount_url ? 
-        Channel.fromPath("${params.ophys_mount_url}/behavior/*", type: 'any', checkIfExists: false) :
-        Channel.empty()
+    // The sync file: .h5 files in the session's behavior directory.
+    def ophys_mount_sync_file = Channel.fromPath("${source}/behavior/*.h5", type: 'any', checkIfExists: false)
 
     // Initialize channels for multiplane-specific processes
     def decrosstalk_processing_json = Channel.empty()
