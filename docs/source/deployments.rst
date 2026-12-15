@@ -245,8 +245,8 @@ Configuration
   :doc:`parameters`).
 * The model files are the data assets attached by ``.codeocean/datasets.json``
   (see :ref:`model-files`).
-* Set ``ophys_mount_url`` to the session's S3 URL, and ``acquisition_data_type`` to ``single`` or
-  ``multiplane``.
+* Attach the session as the ``ophys_mount`` data asset, or set ``ophys_mount_url`` to its S3 URL,
+  which takes precedence. Set ``acquisition_data_type`` to ``single`` or ``multiplane``.
 
 This example shows how to run the pipeline using the Code Ocean Python API:
 
@@ -276,8 +276,23 @@ This example shows how to run the pipeline using the Code Ocean Python API:
    # Run the pipeline
    computation = co_client.computations.run_capsule(run_params)
 
+To read the session from a data asset instead, attach it at the ``ophys_mount`` mount point and
+leave ``ophys_mount_url`` out:
+
+.. code-block:: python
+
+   from codeocean.computation import DataAssetsRunParam
+
+   run_params = RunParams(
+      pipeline_id=PIPELINE_ID,
+      data_assets=[DataAssetsRunParam(id=SESSION_ASSET_ID, mount="ophys_mount")],
+      named_parameters=[
+         NamedRunParam(param_name="acquisition_data_type", value="multiplane"),
+      ],
+   )
+
 .. note::
 
    Code Ocean fills in every App Builder parameter that a request leaves out with its panel
-   default, and ``acquisition_data_type`` defaults to ``single``. Always pass it for multiplane
-   sessions.
+   default, and ``acquisition_data_type`` defaults to ``multiplane``. Always pass it, so a
+   single-plane session is not run as multiplane.

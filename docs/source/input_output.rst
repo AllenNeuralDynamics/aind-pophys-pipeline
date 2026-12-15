@@ -5,7 +5,9 @@ Input Data Types
 ----------------
 
 The pipeline reads one session at a time, given by the ``ophys_mount_url`` parameter as either an
-S3 URL or an absolute directory.
+S3 URL or an absolute directory. When ``ophys_mount_url`` is empty, it reads the ``ophys_mount``
+folder in the data folder (``DATA_PATH`` on SLURM and local runs), which is where Code Ocean
+attaches the session's data asset.
 
 Public sessions in ``s3://aind-open-data`` can be read without AWS credentials by setting
 ``S3_ANONYMOUS=true``. For example:
@@ -15,9 +17,10 @@ Public sessions in ``s3://aind-open-data`` can be read without AWS credentials b
   run it with ``acquisition_data_type=multiplane``
 
 Nextflow copies an S3 session into the work directory once per run, before the Converter step.
-For a large session, download it once and
-pass the directory instead: Nextflow links a local directory into each task without copying it,
-and the download serves every later run. With the AWS CLI:
+For a large session on SLURM or a local machine, download it once and pass the directory
+instead: Nextflow links a local directory into each task without copying it, and the download
+serves every later run. On Code Ocean, which runs tasks on AWS Batch, Nextflow uploads an
+attached session to its S3 work directory once per run instead. With the AWS CLI:
 
 .. code-block:: bash
 
