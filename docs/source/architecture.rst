@@ -46,8 +46,8 @@ Infrastructure Components
 Data Flow
 ~~~~~~~~~
 
-**Input**: The session given by ``ophys_mount_url``, read from S3 or from a directory, and the
-model files, mounted in every task at ``/tmp/data``.
+**Input**: The session given by ``ophys_mount_url`` (S3 or a directory) or attached as
+``ophys_mount``, and the model files, mounted in every task at ``/tmp/data``.
 
 **Processing**: Every task runs in its own Nextflow work directory, with ``capsule/data``,
 ``capsule/results`` and ``capsule/scratch`` folders; its inputs are staged into ``capsule/data``.

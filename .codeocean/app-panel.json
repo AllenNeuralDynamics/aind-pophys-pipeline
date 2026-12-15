@@ -426,11 +426,11 @@
 			"id": "OphysSource00001",
 			"name": "ophys_mount_url",
 			"param_name": "ophys_mount_url",
-			"description": "Explicit raw input root (S3 URL or absolute mounted directory); takes precedence over attached ophys_mount. Must be nonempty.",
+			"description": "Session to process: an S3 URL or an absolute directory. Empty reads the attached ophys_mount data asset.",
 			"type": "text",
 			"value_type": "string",
-			"default_value": "s3://aind-open-data/883129_2026-12-11_12-31-04",
-			"required": true
+			"default_value": "",
+			"required": false
 		},
 		{
 			"id": "ContainerTag0001",

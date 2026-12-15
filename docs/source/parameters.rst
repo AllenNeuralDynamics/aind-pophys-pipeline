@@ -8,8 +8,9 @@ The pipeline accepts several global parameters that control its overall behavior
 
 .. code-block:: bash
 
-   --ophys_mount_url URL_OR_DIR        Session to process (required): an S3 URL or an absolute
-                                       directory
+   --ophys_mount_url URL_OR_DIR        Session to process: an S3 URL or an absolute directory.
+                                       Empty reads ophys_mount in the data folder
+                                       (DATA_PATH on SLURM and local runs)
    --acquisition_data_type {single,multiplane}
                                        single runs the single-plane steps; multiplane adds
                                        pair splitting and decrosstalk

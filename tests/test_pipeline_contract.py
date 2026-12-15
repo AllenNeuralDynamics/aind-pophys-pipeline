@@ -453,6 +453,18 @@ class PipelineContractTests(MainTestCase):
             )
         self.assertIn("Set the session with --ophys_mount_url", self.main)
 
+    def test_session_defaults_to_the_attached_ophys_mount(self):
+        source = [p for p in self.panel if p["param_name"] == "ophys_mount_url"][0]
+        self.assertEqual(source["default_value"], "")
+        self.assertFalse(source["required"])
+        self.assertIn(': "${base_path}ophys_mount"', self.main)
+        self.assertLess(
+            self.main.index("def base_path = "), self.main.index("def source = params.ophys_mount_url ?")
+        )
+        self.assertIn("attach it as the ophys_mount data asset", self.main)
+        self.assertIn('println "Session: ${source}"', self.main)
+        self.assertNotIn("params.ophys_mount_url}/", self.main)
+
     def test_model_mounts_and_process_inputs_match(self):
         datasets = json.loads((ROOT / ".codeocean/datasets.json").read_text())["attached_datasets"]
         mounts = [d["mount"] for d in datasets]
