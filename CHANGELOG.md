@@ -1,3 +1,12 @@
+## [4.0.2](https://github.com/AllenNeuralDynamics/aind-pophys-pipeline/compare/v4.0.1...v4.0.2) (2026-12-15)
+
+
+### Bug Fixes
+
+* **pipeline:** default to a native v2 session and stop publishing pair files ([#78](https://github.com/AllenNeuralDynamics/aind-pophys-pipeline/issues/78)) ([db919c4](https://github.com/AllenNeuralDynamics/aind-pophys-pipeline/commit/db919c44a8b0537631a6e91c399de353f846b7bd))
+
+
+
 ## [4.0.1](https://github.com/AllenNeuralDynamics/aind-pophys-pipeline/compare/v4.0.0...v4.0.1) (2026-11-21)
 
 
@@ -39,20 +48,6 @@
 ### Features
 
 * v1 qc patch ([#56](https://github.com/AllenNeuralDynamics/aind-pophys-pipeline/issues/56)) ([#57](https://github.com/AllenNeuralDynamics/aind-pophys-pipeline/issues/57)) ([e735c3e](https://github.com/AllenNeuralDynamics/aind-pophys-pipeline/commit/e735c3e14e9f391d513ac0903fd8fbe7d721db2b))
-
-
-
-# [2.0.0](https://github.com/AllenNeuralDynamics/aind-pophys-pipeline/compare/v1.0.1...v2.0.0) (2026-07-15)
-
-
-### Features
-
-* last v1 update ([#54](https://github.com/AllenNeuralDynamics/aind-pophys-pipeline/issues/54)) ([fbc76b2](https://github.com/AllenNeuralDynamics/aind-pophys-pipeline/commit/fbc76b2a7c2cba702dff7359d49e355dcc5675a2))
-
-
-### BREAKING CHANGES
-
-* extraction init default changed from 'sparsery' to 'mean'
 
 
 
