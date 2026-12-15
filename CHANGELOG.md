@@ -1,3 +1,12 @@
+# [4.1.0](https://github.com/AllenNeuralDynamics/aind-pophys-pipeline/compare/v4.0.2...v4.1.0) (2026-12-15)
+
+
+### Features
+
+* **pipeline:** read the session from an attached ophys_mount and group QC by type ([40153d1](https://github.com/AllenNeuralDynamics/aind-pophys-pipeline/commit/40153d13b7e39bb3058c5b310876e3dcb6cbdb12))
+
+
+
 ## [4.0.2](https://github.com/AllenNeuralDynamics/aind-pophys-pipeline/compare/v4.0.1...v4.0.2) (2026-12-15)
 
 
@@ -39,15 +48,6 @@
 ### BREAKING CHANGES
 
 * input assets must carry aind-data-schema v2 metadata, and every step writes v2 processing.json and quality_control.json; the QC aggregator step is removed.
-
-
-
-# [2.1.0](https://github.com/AllenNeuralDynamics/aind-pophys-pipeline/compare/v2.0.0...v2.1.0) (2026-07-28)
-
-
-### Features
-
-* v1 qc patch ([#56](https://github.com/AllenNeuralDynamics/aind-pophys-pipeline/issues/56)) ([#57](https://github.com/AllenNeuralDynamics/aind-pophys-pipeline/issues/57)) ([e735c3e](https://github.com/AllenNeuralDynamics/aind-pophys-pipeline/commit/e735c3e14e9f391d513ac0903fd8fbe7d721db2b))
 
 
 
