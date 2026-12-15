@@ -13,8 +13,11 @@ The pipeline accepts several global parameters that control its overall behavior
                                        (DATA_PATH on SLURM and local runs)
    --acquisition_data_type {single,multiplane}
                                        single runs the single-plane steps; multiplane adds
-                                       pair splitting and decrosstalk
+                                       pair splitting and decrosstalk (see --run_decrosstalk)
    --debug {0,1}                       Process a shortened movie, for fast end-to-end checks
+   --run_decrosstalk {1,0}             Multiplane only: run pair splitting and decrosstalk
+                                       (default 1). Set 0 when no planes are coupled; extraction
+                                       then reads each plane's motion-corrected movie
    --params_file PATH                  Parameter file (or the PARAMS_FILE environment variable)
    --input_dir, --output_dir, --temp_dir
                                        Absolute container paths given to every step
@@ -141,6 +144,10 @@ Decrosstalk Parameters
 ~~~~~~~~~~~~~~~~~~~~~~
 
 Decrosstalk receives ``--debug`` (see `Global Parameters`_).
+
+Decrosstalk runs only for ``acquisition_data_type=multiplane`` with ``run_decrosstalk`` true (the
+default). It removes crosstalk between coupled plane pairs, so a multiplane session whose planes
+are not coupled, such as a TIFF stack whose frames hold several planes, sets it to false.
 
 Extraction Parameters
 ~~~~~~~~~~~~~~~~~~~~~

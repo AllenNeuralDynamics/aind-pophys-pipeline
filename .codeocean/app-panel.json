@@ -415,6 +415,19 @@
 			]
 		},
 		{
+			"id": "RunDecrosstalk01",
+			"name": "run_decrosstalk",
+			"param_name": "run_decrosstalk",
+			"description": "Multiplane only: run pair splitting and decrosstalk. Set False when no planes are coupled",
+			"type": "list",
+			"value_type": "string",
+			"default_value": "True",
+			"extra_data": [
+				"True",
+				"False"
+			]
+		},
+		{
 			"id": "Mk3Iqjh6NZ0FIU3H",
 			"name": "debug",
 			"param_name": "debug",

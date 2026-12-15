@@ -465,6 +465,25 @@ class PipelineContractTests(MainTestCase):
         self.assertIn('println "Session: ${source}"', self.main)
         self.assertNotIn("params.ophys_mount_url}/", self.main)
 
+    def test_run_decrosstalk_gates_both_decrosstalk_steps(self):
+        self.assertEqual(self.panel_defaults["run_decrosstalk"], "True")
+        self.assertEqual(self.parameters["run_decrosstalk"], "1")
+        split = section(r"^ {8}(decrosstalk_split_json\(.*?^ {8}\))", self.main)
+        self.assertIn(
+            "run_decrosstalk ? motion_correction.out.motion_results_all.collect() "
+            ": Channel.empty()",
+            " ".join(split.split()),
+        )
+        call = section(r"^ {8}(extraction\(.*?^ {8}\))", self.main)
+        self.assertIn(
+            "run_decrosstalk ? decrosstalk_roi_images.out.capsule_results.flatten() "
+            ": motion_correction.out.motion_results_all.flatten()",
+            " ".join(call.split()),
+        )
+        self.assert_in_order(
+            self.main, "def run_decrosstalk = flag_param(", "decrosstalk_split_json("
+        )
+
     def test_model_mounts_and_process_inputs_match(self):
         datasets = json.loads((ROOT / ".codeocean/datasets.json").read_text())["attached_datasets"]
         mounts = [d["mount"] for d in datasets]

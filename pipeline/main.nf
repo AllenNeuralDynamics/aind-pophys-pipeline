@@ -78,6 +78,21 @@ def strip_double_quotes(value) {
     text.size() >= 2 && text.startsWith('"') && text.endsWith('"') ? text[1..-2] : text
 }
 
+// Read an optional true/false parameter; an absent or empty value takes the default.
+def flag_param(name, value, default_value) {
+    if (value == null || value.toString().trim() == '') {
+        return default_value
+    }
+    def text = strip_double_quotes(value).trim().toLowerCase()
+    if (text in ['true', '1', 'yes']) {
+        return true
+    }
+    if (text in ['false', '0', 'no']) {
+        return false
+    }
+    throw new IllegalArgumentException("params.${name} must be true or false, got: ${value}")
+}
+
 def validate_runtime_paths() {
     [
         input_dir: params.input_dir,
@@ -476,9 +491,19 @@ workflow {
             z_stacks.collect().ifEmpty([])
         )
 
+        // Decrosstalk removes crosstalk between coupled plane pairs. With
+        // run_decrosstalk false (no coupled planes), the split step gets no input,
+        // so neither decrosstalk step runs and extraction reads each plane's
+        // motion-corrected movie.
+        def run_decrosstalk = flag_param(
+            'run_decrosstalk',
+            params.containsKey('run_decrosstalk') ? params.run_decrosstalk : null,
+            true
+        )
+
         // Split the motion-corrected planes into pairs for decrosstalk
         decrosstalk_split_json(
-            motion_correction.out.motion_results_all.collect(),
+            run_decrosstalk ? motion_correction.out.motion_results_all.collect() : Channel.empty(),
             ophys_mount_jsons.collect()
         )
 
@@ -511,7 +536,9 @@ workflow {
         decrosstalk_results_all = decrosstalk_roi_images.out.decrosstalk_results_all
 
         extraction(
-            decrosstalk_roi_images.out.capsule_results.flatten(),
+            run_decrosstalk
+                ? decrosstalk_roi_images.out.capsule_results.flatten()
+                : motion_correction.out.motion_results_all.flatten(),
             ophys_mount_jsons.collect(),
             cellpose_data.collect().ifEmpty([])
         )
