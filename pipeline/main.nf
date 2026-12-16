@@ -254,7 +254,9 @@ def resolve_run_decrosstalk() {
     return flag_param('run_decrosstalk', value, true)
 }
 
-params.run_decrosstalk = resolve_run_decrosstalk()
+// params set on the command line cannot be reassigned, so the parsed flag is
+// kept in a script variable.
+def run_decrosstalk = resolve_run_decrosstalk()
 
 // Each task clones its processing library at the pinned commit, installs it
 // with --no-deps over the dependencies already in the step's image, and runs
@@ -502,8 +504,6 @@ workflow {
         // run_decrosstalk false (no coupled planes), the split step gets no input,
         // so neither decrosstalk step runs and extraction reads each plane's
         // motion-corrected movie.
-        def run_decrosstalk = params.run_decrosstalk
-
         // Split the motion-corrected planes into pairs for decrosstalk
         decrosstalk_split_json(
             run_decrosstalk ? motion_correction.out.motion_results_all.collect() : Channel.empty(),
