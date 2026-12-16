@@ -327,6 +327,20 @@ class PipelineContractTests(MainTestCase):
                      "export TORCH_HOME="):
             self.assertIn(text, roinet)
 
+    def test_nwb_stages_one_copy_of_location_json(self):
+        self.assertIn(
+            "def location_json = ['epoch_locations.json', 'trial_locations.json']",
+            self.main,
+        )
+        call = section(r"^ {4}(ophys_nwb\(.*?^ {4}\))", self.main)
+        self.assert_in_order(
+            call,
+            "motion_correction.out.motion_results.flatten()",
+            ".filter { !(it.name in metadata_json) }",
+            ".unique { it.name in location_json ? it.name : it }",
+            ".collect()",
+        )
+
     def test_nwb_checks_extension_schemas_before_running(self):
         block = process_block(self.main, "ophys_nwb")
         self.assertIn("stageAs: 'capsule/data/schemas/*'", block)

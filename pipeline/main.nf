@@ -615,6 +615,10 @@ workflow {
     // task, and .filter { it.name in ... } on a List always passes, so each
     // channel is flattened before filtering and collected after.
     def metadata_json = ['processing.json', 'quality_control.json']
+    // Motion correction writes the same epoch_locations.json and
+    // trial_locations.json into every plane of a TIFF stack session, so one copy
+    // of each is staged.
+    def location_json = ['epoch_locations.json', 'trial_locations.json']
     // Provenance travels separately from the flat scientific inputs to avoid
     // collisions between identically named per-plane documents.
     def nwb_upstream_processing_json = motion_correction.out.motion_processing_json
@@ -632,7 +636,10 @@ workflow {
         ophys_mount_jsons.collect(),
         ophys_mount_sync_file.collect().ifEmpty([]),
         ophys_data.collect(),
-        motion_correction.out.motion_results.flatten().filter { !(it.name in metadata_json) }.collect(),
+        motion_correction.out.motion_results.flatten()
+            .filter { !(it.name in metadata_json) }
+            .unique { it.name in location_json ? it.name : it }
+            .collect(),
         decrosstalk_results_all.flatten().filter { !(it.name in metadata_json) }.collect().ifEmpty([]),
         extraction.out.extraction_results_all.flatten().filter { !(it.name in metadata_json) }.collect(),
         classifier.out.classifer_h5.collect(),
