@@ -1,3 +1,21 @@
+# [4.2.0](https://github.com/AllenNeuralDynamics/aind-pophys-pipeline/compare/v4.1.0...v4.2.0) (2026-12-16)
+
+
+### Features
+
+* **pipeline:** name the derived asset ophys-processed ([ae4c2c9](https://github.com/AllenNeuralDynamics/aind-pophys-pipeline/commit/ae4c2c934f970cd708f621c31b8bfbbbb992d7ad))
+
+
+
+# [4.1.0](https://github.com/AllenNeuralDynamics/aind-pophys-pipeline/compare/v4.0.2...v4.1.0) (2026-12-15)
+
+
+### Features
+
+* **pipeline:** read the session from an attached ophys_mount and group QC by type ([40153d1](https://github.com/AllenNeuralDynamics/aind-pophys-pipeline/commit/40153d13b7e39bb3058c5b310876e3dcb6cbdb12))
+
+
+
 ## [4.0.2](https://github.com/AllenNeuralDynamics/aind-pophys-pipeline/compare/v4.0.1...v4.0.2) (2026-12-15)
 
 
@@ -25,29 +43,6 @@
 ### BREAKING CHANGES
 
 * the session is passed as --ophys_mount_url and has no default; process_versions_custom.env keys are <STEP>_LIBRARY_REPO and <STEP>_LIBRARY_COMMIT; upgrade_legacy_metadata is no longer a parameter; step capsules are no longer used.
-
-
-
-# [3.0.0](https://github.com/AllenNeuralDynamics/aind-pophys-pipeline/compare/v2.1.0...v3.0.0) (2026-11-05)
-
-
-### Features
-
-* aind-data-schema v2 pophys pipeline ([#62](https://github.com/AllenNeuralDynamics/aind-pophys-pipeline/issues/62)) ([5f17f0b](https://github.com/AllenNeuralDynamics/aind-pophys-pipeline/commit/5f17f0bdd52b495701adcb478bf39dc5540d261d))
-
-
-### BREAKING CHANGES
-
-* input assets must carry aind-data-schema v2 metadata, and every step writes v2 processing.json and quality_control.json; the QC aggregator step is removed.
-
-
-
-# [2.1.0](https://github.com/AllenNeuralDynamics/aind-pophys-pipeline/compare/v2.0.0...v2.1.0) (2026-07-28)
-
-
-### Features
-
-* v1 qc patch ([#56](https://github.com/AllenNeuralDynamics/aind-pophys-pipeline/issues/56)) ([#57](https://github.com/AllenNeuralDynamics/aind-pophys-pipeline/issues/57)) ([e735c3e](https://github.com/AllenNeuralDynamics/aind-pophys-pipeline/commit/e735c3e14e9f391d513ac0903fd8fbe7d721db2b))
 
 
 
