@@ -331,7 +331,7 @@
 			"param_name": "process_name",
 			"type": "text",
 			"value_type": "string",
-			"default_value": "ophys-processed"
+			"default_value": "pophys-processed"
 		},
 		{
 			"id": "MWbuO7hhGGgG7sZD",
