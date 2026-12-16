@@ -1211,7 +1211,7 @@ process pipeline_processing_metadata_aggregator {
 
     echo "[${task.tag}] running aggregator..."
     cd capsule/code
-    run_library aind_metadata_manager.metadata_manager --input_dir ${task_input_dir} --output_dir ${task_output_dir} ${processor_arg} ${params.containsKey('skip_ancillary_files') ? '--skip_ancillary_files ' + params.skip_ancillary_files : ''} ${params.containsKey('modality') ? '--modality ' + params.modality : ''} ${params.containsKey('aggregate_quality_control') ? '--aggregate_quality_control ' + params.aggregate_quality_control : ''} ${data_summary_arg} ${params.containsKey('verbose') ? '--verbose ' + params.verbose : ''} --pipeline_url "\$PIPELINE_URL" --pipeline_version "\$PIPELINE_VERSION"
+    run_library aind_metadata_manager.metadata_manager --input_dir ${task_input_dir} --output_dir ${task_output_dir} ${processor_arg} ${params.containsKey('skip_ancillary_files') ? '--skip_ancillary_files ' + params.skip_ancillary_files : ''} ${params.containsKey('modality') ? '--modality ' + params.modality : ''} --process_name ${params.containsKey('process_name') && params.process_name ? params.process_name : 'ophys-processed'} ${params.containsKey('aggregate_quality_control') ? '--aggregate_quality_control ' + params.aggregate_quality_control : ''} ${data_summary_arg} ${params.containsKey('verbose') ? '--verbose ' + params.verbose : ''} --pipeline_url "\$PIPELINE_URL" --pipeline_version "\$PIPELINE_VERSION"
     echo "[${task.tag}] completed!"
     """
 }
