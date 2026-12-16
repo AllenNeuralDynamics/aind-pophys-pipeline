@@ -480,8 +480,13 @@ class PipelineContractTests(MainTestCase):
             ": motion_correction.out.motion_results_all.flatten()",
             " ".join(call.split()),
         )
+        self.assertIn(
+            "params.run_decrosstalk = resolve_run_decrosstalk()", self.main
+        )
         self.assert_in_order(
-            self.main, "def run_decrosstalk = flag_param(", "decrosstalk_split_json("
+            self.main,
+            "def run_decrosstalk = params.run_decrosstalk",
+            "decrosstalk_split_json(",
         )
 
     def test_model_mounts_and_process_inputs_match(self):

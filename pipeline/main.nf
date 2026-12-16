@@ -249,6 +249,13 @@ def parse_stage_images(image_stages, container_tag) {
 params.container_tag = resolve_container_tag()
 params.stage_images = parse_stage_images(image_stages, params.container_tag)
 
+def resolve_run_decrosstalk() {
+    def value = params.containsKey('run_decrosstalk') ? params.run_decrosstalk : null
+    return flag_param('run_decrosstalk', value, true)
+}
+
+params.run_decrosstalk = resolve_run_decrosstalk()
+
 // Each task clones its processing library at the pinned commit, installs it
 // with --no-deps over the dependencies already in the step's image, and runs
 // <module>.run() from capsule/code so the ../data, ../results and ../scratch
@@ -495,11 +502,7 @@ workflow {
         // run_decrosstalk false (no coupled planes), the split step gets no input,
         // so neither decrosstalk step runs and extraction reads each plane's
         // motion-corrected movie.
-        def run_decrosstalk = flag_param(
-            'run_decrosstalk',
-            params.containsKey('run_decrosstalk') ? params.run_decrosstalk : null,
-            true
-        )
+        def run_decrosstalk = params.run_decrosstalk
 
         // Split the motion-corrected planes into pairs for decrosstalk
         decrosstalk_split_json(
