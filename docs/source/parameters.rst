@@ -265,6 +265,10 @@ Metadata Merge Parameters
    * - ``modality``
      - ``pophys``
      - Modality written to the derived data description.
+   * - ``process_name``
+     - ``ophys-processed``
+     - Process name appended to the raw asset name to form the derived asset name, which
+       distinguishes this pipeline's output from that of the behavior pipelines.
    * - ``data_summary``
      - empty
      - Data summary written to the derived data description.
