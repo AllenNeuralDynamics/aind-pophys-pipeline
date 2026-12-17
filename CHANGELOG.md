@@ -1,3 +1,12 @@
+## [4.2.1](https://github.com/AllenNeuralDynamics/aind-pophys-pipeline/compare/v4.2.0...v4.2.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* **pipeline:** name the derived asset pophys-processed ([ae33987](https://github.com/AllenNeuralDynamics/aind-pophys-pipeline/commit/ae33987d3d3adbd1a48122e9153a1f870dbc1ffd))
+
+
+
 # [4.2.0](https://github.com/AllenNeuralDynamics/aind-pophys-pipeline/compare/v4.1.0...v4.2.0) (2026-12-16)
 
 
@@ -31,18 +40,6 @@
 ### Bug Fixes
 
 * **pipeline:** complete SLURM and local results with relative input names ([#74](https://github.com/AllenNeuralDynamics/aind-pophys-pipeline/issues/74)) ([48a5299](https://github.com/AllenNeuralDynamics/aind-pophys-pipeline/commit/48a52995a5a1fc53c40c0ad72bf945a8aad08c3b)), closes [#56](https://github.com/AllenNeuralDynamics/aind-pophys-pipeline/issues/56) [#60](https://github.com/AllenNeuralDynamics/aind-pophys-pipeline/issues/60) [#56](https://github.com/AllenNeuralDynamics/aind-pophys-pipeline/issues/56) [#57](https://github.com/AllenNeuralDynamics/aind-pophys-pipeline/issues/57)
-
-
-
-# [4.0.0](https://github.com/AllenNeuralDynamics/aind-pophys-pipeline/compare/v3.0.0...v4.0.0) (2026-11-20)
-
-
-* feat(pipeline)!: one main.nf for Code Ocean, SLURM and local runs (#68) ([686bd50](https://github.com/AllenNeuralDynamics/aind-pophys-pipeline/commit/686bd50162a49633ea04b3b3712132dd6e046f44)), closes [#68](https://github.com/AllenNeuralDynamics/aind-pophys-pipeline/issues/68)
-
-
-### BREAKING CHANGES
-
-* the session is passed as --ophys_mount_url and has no default; process_versions_custom.env keys are <STEP>_LIBRARY_REPO and <STEP>_LIBRARY_COMMIT; upgrade_legacy_metadata is no longer a parameter; step capsules are no longer used.
 
 
 
