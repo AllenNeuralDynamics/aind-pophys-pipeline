@@ -327,6 +327,20 @@ class PipelineContractTests(MainTestCase):
                      "export TORCH_HOME="):
             self.assertIn(text, roinet)
 
+    def test_nwb_stages_one_copy_of_location_json(self):
+        self.assertIn(
+            "def location_json = ['epoch_locations.json', 'trial_locations.json']",
+            self.main,
+        )
+        call = section(r"^ {4}(ophys_nwb\(.*?^ {4}\))", self.main)
+        self.assert_in_order(
+            call,
+            "motion_correction.out.motion_results.flatten()",
+            ".filter { !(it.name in metadata_json) }",
+            ".unique { it.name in location_json ? it.name : it }",
+            ".collect()",
+        )
+
     def test_nwb_checks_extension_schemas_before_running(self):
         block = process_block(self.main, "ophys_nwb")
         self.assertIn("stageAs: 'capsule/data/schemas/*'", block)
@@ -464,6 +478,29 @@ class PipelineContractTests(MainTestCase):
         self.assertIn("attach it as the ophys_mount data asset", self.main)
         self.assertIn('println "Session: ${source}"', self.main)
         self.assertNotIn("params.ophys_mount_url}/", self.main)
+
+    def test_run_decrosstalk_gates_both_decrosstalk_steps(self):
+        self.assertEqual(self.panel_defaults["run_decrosstalk"], "True")
+        self.assertEqual(self.parameters["run_decrosstalk"], "1")
+        split = section(r"^ {8}(decrosstalk_split_json\(.*?^ {8}\))", self.main)
+        self.assertIn(
+            "run_decrosstalk ? motion_correction.out.motion_results_all.collect() "
+            ": Channel.empty()",
+            " ".join(split.split()),
+        )
+        call = section(r"^ {8}(extraction\(.*?^ {8}\))", self.main)
+        self.assertIn(
+            "run_decrosstalk ? decrosstalk_roi_images.out.capsule_results.flatten() "
+            ": motion_correction.out.motion_results_all.flatten()",
+            " ".join(call.split()),
+        )
+        self.assert_in_order(
+            self.main,
+            "def run_decrosstalk = resolve_run_decrosstalk()",
+            "workflow {",
+        )
+        self.assertNotIn("params.run_decrosstalk =", self.main)
+        self.assertEqual(self.main.count("def run_decrosstalk ="), 1)
 
     def test_model_mounts_and_process_inputs_match(self):
         datasets = json.loads((ROOT / ".codeocean/datasets.json").read_text())["attached_datasets"]
